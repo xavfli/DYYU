@@ -1,8 +1,10 @@
+
 "use server";
 
 import { z } from "zod";
 import { generateDiagramFromPrompt } from "@/ai/flows/generate-diagram-from-prompt";
 import { suggestImprovementsToDiagram } from "@/ai/flows/suggest-improvements-to-diagram";
+import { generateReference, GenerateReferenceInput } from "@/ai/flows/generate-reference";
 
 const diagramSchema = z.object({
   prompt: z.string().min(10, { message: "Prompt must be at least 10 characters long." }),
@@ -55,6 +57,19 @@ export async function getSuggestions(diagramDescription: string): Promise<{ sugg
             return { suggestions: result.suggestions };
         }
         return { error: "Failed to get suggestions. The result was empty." };
+    } catch (e) {
+        const error = e as Error;
+        return { error: `An error occurred: ${error.message}` };
+    }
+}
+
+export async function generateReferenceAction(input: GenerateReferenceInput): Promise<{ reference?: string; error?: string }> {
+    try {
+        const result = await generateReference(input);
+        if (result && result.referenceText) {
+            return { reference: result.referenceText };
+        }
+        return { error: "Failed to generate reference. The result was empty." };
     } catch (e) {
         const error = e as Error;
         return { error: `An error occurred: ${error.message}` };
