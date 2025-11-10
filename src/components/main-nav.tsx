@@ -6,6 +6,8 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
 } from "@/components/ui/sidebar";
+import { useI18n } from "@/context/i18n-provider";
+
 
 type View = "diagram-generator" | "e-reference";
 
@@ -15,26 +17,27 @@ interface MainNavProps {
 }
 
 export function MainNav({ activeView, setActiveView }: MainNavProps) {
+  const { t } = useI18n();
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <SidebarMenuButton
           onClick={() => setActiveView("diagram-generator")}
           isActive={activeView === "diagram-generator"}
-          tooltip="Diagram Generator"
+          tooltip={t("diagram-generator")}
         >
           <LayoutDashboard />
-          <span>Diagram Generator</span>
+          <span>{t("diagram-generator")}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
       <SidebarMenuItem>
         <SidebarMenuButton
           onClick={() => setActiveView("e-reference")}
           isActive={activeView === "e-reference"}
-          tooltip="E-Reference Creation"
+          tooltip={t("e-reference")}
         >
           <FileText />
-          <span>E-Reference Creation</span>
+          <span>{t("e-reference")}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
     </SidebarMenu>

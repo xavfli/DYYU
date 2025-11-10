@@ -15,6 +15,7 @@ import { MainNav } from "@/components/main-nav";
 import { DiagramGenerator } from "@/components/diagram-generator";
 import { EReference } from "@/components/e-reference";
 import { UserNav } from "@/components/user-nav";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 type View = "diagram-generator" | "e-reference";
 
@@ -45,6 +46,7 @@ export default function Home() {
               {activeView.replace("-", " ")}
             </h2>
           </div>
+          <LanguageSwitcher />
         </header>
         <main className="flex-1 p-4 md:p-6 lg:p-8">
           {activeView === "diagram-generator" && <DiagramGenerator />}
