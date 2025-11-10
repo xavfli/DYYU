@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { LogOut, Settings, User } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
+import { useI18n } from "@/context/i18n-provider";
 
 export function UserNav() {
   const { state } = useSidebar();
+  const { t } = useI18n();
   
   return (
     <DropdownMenu>
@@ -24,7 +26,7 @@ export function UserNav() {
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
           <div className="text-left group-data-[collapsible=icon]:hidden">
-            <p className="text-sm font-medium">User</p>
+            <p className="text-sm font-medium">{t('user')}</p>
             <p className="text-xs text-muted-foreground">user@example.com</p>
           </div>
         </Button>
@@ -32,7 +34,7 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">User</p>
+            <p className="text-sm font-medium leading-none">{t('user')}</p>
             <p className="text-xs leading-none text-muted-foreground">
               user@example.com
             </p>
@@ -42,17 +44,17 @@ export function UserNav() {
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <User className="mr-2 h-4 w-4" />
-            <span>Profile</span>
+            <span>{t('profile')}</span>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <Settings className="mr-2 h-4 w-4" />
-            <span>Settings</span>
+            <span>{t('settings')}</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           <LogOut className="mr-2 h-4 w-4" />
-          <span>Log out</span>
+          <span>{t('log-out')}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

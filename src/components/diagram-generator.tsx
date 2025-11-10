@@ -18,6 +18,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { useI18n } from "@/context/i18n-provider";
 
 const initialState: {
     message: string;
@@ -37,10 +38,11 @@ const templates = [
 
 function SubmitButton() {
     const { pending } = useFormStatus();
+    const { t } = useI18n();
     return (
         <Button type="submit" disabled={pending} className="w-full sm:w-auto">
             {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
-            Generate Diagram
+            {t('generate-diagram')}
         </Button>
     )
 }
@@ -49,6 +51,7 @@ export function DiagramGenerator() {
     const [formState, formAction] = useFormState(generateDiagramAction, initialState);
     const { toast } = useToast();
     const [prompt, setPrompt] = useState("");
+    const { t } = useI18n();
 
     const [suggestions, setSuggestions] = useState<string | null>(null);
     const [isSuggestionLoading, startSuggestionTransition] = useTransition();
@@ -58,17 +61,17 @@ export function DiagramGenerator() {
         if (formState.message && formState.message !== 'success') {
           toast({
             variant: "destructive",
-            title: "Error",
+            title: t('error'),
             description: formState.message,
           });
         }
-    }, [formState, toast]);
+    }, [formState, toast, t]);
 
     const handleCopy = (text: string, type: string) => {
         navigator.clipboard.writeText(text).then(() => {
           toast({
-            title: "Copied to clipboard",
-            description: `The ${type} has been copied to your clipboard.`,
+            title: t('copied-to-clipboard'),
+            description: t('copied-to-clipboard-description').replace('{type}', type),
           });
         });
     };
@@ -81,7 +84,7 @@ export function DiagramGenerator() {
             if (result.error) {
                 toast({
                     variant: 'destructive',
-                    title: "Error getting suggestions",
+                    title: t('error-getting-suggestions'),
                     description: result.error,
                 });
                 setIsSuggestionDialogOpen(false);
@@ -96,25 +99,25 @@ export function DiagramGenerator() {
     return (
         <div className="space-y-8">
             <div className="text-center">
-                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">Life Cycle Diagram Generator</h1>
+                <h1 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">{t('life-cycle-diagram-generator')}</h1>
                 <p className="mt-4 text-lg text-muted-foreground">
-                    Describe your library automation project, and we'll generate a life cycle diagram for you.
+                    {t('diagram-generator-description')}
                 </p>
             </div>
 
             <Card className="shadow-md">
                 <form action={formAction}>
                     <CardHeader>
-                        <CardTitle>Create Your Diagram</CardTitle>
-                        <CardDescription>Start by describing your project or use one of our templates.</CardDescription>
+                        <CardTitle>{t('create-your-diagram')}</CardTitle>
+                        <CardDescription>{t('create-diagram-description')}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="grid w-full gap-1.5">
-                            <Label htmlFor="prompt">Project Description</Label>
+                            <Label htmlFor="prompt">{t('project-description')}</Label>
                             <Textarea
                                 id="prompt"
                                 name="prompt"
-                                placeholder="e.g., 'A system for managing inter-library loans, including requests, shipping, and returns.'"
+                                placeholder={t('project-description-placeholder')}
                                 rows={5}
                                 value={prompt}
                                 onChange={(e) => setPrompt(e.target.value)}
@@ -125,11 +128,11 @@ export function DiagramGenerator() {
                         </div>
 
                         <div>
-                            <p className="text-sm font-medium text-muted-foreground mb-2">Or start with a template:</p>
+                            <p className="text-sm font-medium text-muted-foreground mb-2">{t('start-with-template')}</p>
                             <div className="flex flex-wrap gap-2">
                                 {templates.map((template, index) => (
                                     <Button key={index} type="button" variant="outline" size="sm" onClick={() => setPrompt(template)}>
-                                        Template {index + 1}
+                                        {t('template')} {index + 1}
                                     </Button>
                                 ))}
                             </div>
@@ -144,7 +147,7 @@ export function DiagramGenerator() {
             {pending && (
                 <Card className="shadow-md">
                     <CardHeader>
-                        <CardTitle>Generating Diagram...</CardTitle>
+                        <CardTitle>{t('generating-diagram')}</CardTitle>
                     </CardHeader>
                     <CardContent className="flex items-center justify-center p-12">
                         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -155,8 +158,8 @@ export function DiagramGenerator() {
             {formState.diagram && (
                 <Card className="shadow-md">
                     <CardHeader>
-                        <CardTitle>Generated Diagram</CardTitle>
-                        <CardDescription>Here is the life cycle diagram based on your prompt. You can copy it or ask for improvements.</CardDescription>
+                        <CardTitle>{t('generated-diagram')}</CardTitle>
+                        <CardDescription>{t('generated-diagram-description')}</CardDescription>
                     </CardHeader>
                     <CardContent>
                         <ScrollArea className="h-72 w-full rounded-md border p-4 bg-muted/20">
@@ -165,19 +168,19 @@ export function DiagramGenerator() {
                     </CardContent>
                     <CardFooter className="gap-2 flex-wrap">
                         <Button variant="outline" onClick={() => handleCopy(formState.diagram!, 'diagram')}>
-                            <Clipboard className="mr-2 h-4 w-4" /> Copy Diagram Text
+                            <Clipboard className="mr-2 h-4 w-4" /> {t('copy-diagram-text')}
                         </Button>
                         <Dialog open={isSuggestionDialogOpen} onOpenChange={setIsSuggestionDialogOpen}>
                             <DialogTrigger asChild>
                                 <Button onClick={() => handleGetSuggestions(formState.diagram!)}>
                                     <Lightbulb className="mr-2 h-4 w-4" />
-                                    Suggest Improvements
+                                    {t('suggest-improvements')}
                                 </Button>
                             </DialogTrigger>
                             <DialogContent className="sm:max-w-2xl">
                                 <DialogHeader>
-                                    <DialogTitle>Improvement Suggestions</DialogTitle>
-                                    <DialogDescription>Here are some AI-powered suggestions to enhance your diagram.</DialogDescription>
+                                    <DialogTitle>{t('improvement-suggestions')}</DialogTitle>
+                                    <DialogDescription>{t('improvement-suggestions-description')}</DialogDescription>
                                 </DialogHeader>
                                 <div className="py-4">
                                     {isSuggestionLoading ? (
@@ -192,7 +195,7 @@ export function DiagramGenerator() {
                                 </div>
                                 <DialogFooter>
                                     <Button disabled={!suggestions} variant="outline" onClick={() => { handleCopy(suggestions || '', 'suggestions'); setIsSuggestionDialogOpen(false); }}>
-                                        <Clipboard className="mr-2 h-4 w-4" /> Copy & Close
+                                        <Clipboard className="mr-2 h-4 w-4" /> {t('copy-and-close')}
                                     </Button>
                                 </DialogFooter>
                             </DialogContent>
