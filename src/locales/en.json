@@ -35,5 +35,8 @@
     "toggle-language": "Toggle language",
     "english": "English",
     "russian": "Русский",
-    "uzbek": "O'zbekcha"
+    "uzbek": "O'zbekcha",
+    "template1": "A life cycle for a simple book borrowing and returning process in a library.",
+    "template2": "Diagram for a library's digital archive system, from acquisition to public access.",
+    "template3": "Automated inventory management system for a university library, including ordering, receiving, and shelving books."
 }

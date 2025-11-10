@@ -30,12 +30,6 @@ const initialState: {
   diagram: undefined,
 };
 
-const templates = [
-    "A life cycle for a simple book borrowing and returning process in a library.",
-    "Diagram for a library's digital archive system, from acquisition to public access.",
-    "Automated inventory management system for a university library, including ordering, receiving, and shelving books.",
-];
-
 function SubmitButton() {
     const { pending } = useFormStatus();
     const { t } = useI18n();
@@ -52,6 +46,12 @@ export function DiagramGenerator() {
     const { toast } = useToast();
     const [prompt, setPrompt] = useState("");
     const { t } = useI18n();
+
+    const templates = [
+        t("template1"),
+        t("template2"),
+        t("template3"),
+    ];
 
     const [suggestions, setSuggestions] = useState<string | null>(null);
     const [isSuggestionLoading, startSuggestionTransition] = useTransition();

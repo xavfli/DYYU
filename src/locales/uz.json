@@ -35,5 +35,8 @@
     "toggle-language": "Tilni o'zgartirish",
     "english": "English",
     "russian": "Русский",
-    "uzbek": "O'zbekcha"
+    "uzbek": "O'zbekcha",
+    "template1": "Kutubxonada kitob olish va qaytarishning oddiy jarayoni uchun hayotiy sikl.",
+    "template2": "Kutubxonaning raqamli arxiv tizimi uchun diagramma, sotib olishdan ommaviy foydalanishgacha.",
+    "template3": "Universitet kutubxonasi uchun avtomatlashtirilgan inventarizatsiyani boshqarish tizimi, shu jumladan buyurtma berish, qabul qilish va javonlarga joylashtirish."
 }
